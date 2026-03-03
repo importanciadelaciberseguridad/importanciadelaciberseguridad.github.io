@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Orjuela | Ingeniería en Sistemas y Ciberseguridad</title>
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight: #e94560;
+            --text-color: #333;
+            --text-light: #f4f4f4;
+            --bg-color: #f8f9fa;
+            --code-bg: #2d2d2d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 2rem 0;
+            border-bottom: 4px solid var(--highlight);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--highlight);
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight);
+        }
+
+        /* Banner */
+        .hero {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 3;
+            min-width: 300px;
+        }
+
+        .post {
+            background: white;
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .post-header {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .post-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            line-height: 1.3;
+        }
+
+        .post-meta {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .post-meta span {
+            color: var(--highlight);
+            font-weight: bold;
+        }
+
+        /* Contenido del Artículo */
+        .post-content h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .post-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .post-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .post-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Cajas de código */
+        .code-block {
+            background: var(--code-bg);
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid var(--highlight);
+        }
+
+        /* Cajas de advertencia/info */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        /* Imagen placeholder */
+        .post-img {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .widget {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .widget h3 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--highlight);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .toc {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .toc a:hover {
+            color: var(--highlight);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Joseph<span> Orjuela</span> Blog</div>
+            <div class="nav-links">
+                <a href="#">Kali linux</a>
+                <a href="#">Ingenieria social</a>
+                <a href="#">Kevint mitnick</a>
+                <a href="#">Ingenieria en Sistemas</a>
+                <a href="#">Universidad Central</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Ciberseguridad aplicada a ingenieria en sistemas</h1>
+        <p>La importancia de la ciberseguridad, Teoria y ejemplos de la vida real
+            
+    </section>
+    <!-- Contenido Principal -->
+    <div class="container">
+        
+        <!-- Artículos del Blog -->
+        <div class="main-content">
+            
+            <!-- ARTÍCULO 1: CIBERSEGURIDAD PROFUNDO -->
+            <article class="post">
+                <div class="post-header">
+                    <h1 class="post-title">Importancia de la ciberseguridad</h1>
+                    <div class="post-meta">
+                        <span>Categoría:</span> Ciberseguridad | 
+                        <span>Fecha:</span> 27 Febrero, 2026 | 
+                        <span>Autor:</span> Joseph Orjuela
+                    </div>
+                </div>
+                
+<!-- Imagen representativa -->
+<img src="candadop2.png" alt="Descripción de la imagen" class="post-img">
+
+                <div class="post-content">
+                    <div class="alert alert-warning">
+                        <strong>Nota del autor:</strong> Este artículo está diseñado para estudiantes de Ingeniería en Sistemas que desean entender no solo el "qué", sino el "cómo" y el "por qué" de los ataques cibernéticos.
+                    </div>
+
+                    <h3>1. La Realidad de las Ciberamenazas en 2024</h3>
+                    <p>Cada segundo, se realizan más de 4,000 ataques cibernéticos en el mundo. No estamos hablando de números teóricos; en 2023, el costo global del cibercrimen alcanzó los <strong>8 billones de dólares</strong>, y se proyecta que llegará a 10.5 billones para 2025. Para poner esto en perspectiva, el PIB de países como México o Indonesia es inferior a esta cifra.</p>
+                    
+                    <p>Como ingenieros de sistemas, debemos entender que cada línea de código que escribimos, cada base de datos que diseñamos, y cada API que exposemos representa una potencial superficie de ataque. La seguridad no es un addon; es una característica de diseño.</p>
+
+                    <h3>2. Tipos de Ataques: Anatomía Técnica</h3>
+                    
+                    <h4>2.1 Inyección SQL (SQL Injection)</h4>
+                    <p>Uno de los ataques más y peligrosos. Ocurce cuando un atacante inserta código SQL malicioso en una consulta a través de inputs de usuario no sanitizados.</p>
+
+                    <p><strong>Caso Real - Yahoo (2013):</strong> Aunque el breach de Yahoo afectó a 3 mil millones de cuentas, las vulnerabilidades iniciales incluyeron inyecciones SQL que permitieron a los atacantes acceder a las bases de datos de usuarios. La empresa tardó años en descubrir el alcance real del daño.</p>
+
+                    <h4>2.2 Cross-Site Scripting (XSS)</h4>
+                    <p>Este ataque inyecta scripts maliciosos en páginas web vistas por otros usuarios. Existen tres tipos principales:</p>
+                    <ul>
+                        <li><strong>Reflected XSS:</strong> El script se refleja en la respuesta del servidor.</li>
+                        <li><strong>Stored XSS:</strong> El script malicioso se almacena permanentemente en el servidor.</li>
+                        <li><strong>DOM-based XSS:</strong> Manipula el Document Object Model del navegador.</li>
+                    </ul>
+
+                    <div class="alert alert-danger">
+                        <strong> Real - British Airways (2018):</strong> Un ataque XSS sofisticado redirigió a 380,000 usuarios a un sitio falso, robando sus datos de tarjetas de crédito. La multa de la ICO (Information Commissioner's Office) fue de £183 millones (~$230M).
+                    </div>
+
+                    <h4>2.3 Ransomware: El Azote Digital</h4>
+                    <p>El ransomware cifra los archivos de la víctima y exige un rescate (generalmente en criptomonedas) para descifrarlos. La evolución ha sido terrorífica:</p>
+                    
+                    <ul>
+                        <li><strong>WannaCry (2017):</strong> Afectó a más de 200,000 computadoras en 150 países, incluyendo el NHS (National Health Service) del Reino Unido, causando canceled surgeries y caos hospitalario.</li>
+                        <li><strong>Colonial Pipeline (2021):</strong> Un ataque al oleoduto más grande de EE.UU. detuvo el suministro de combustible durante días en la Costa Este. La compañía pagó $4.4 millones en Bitcoin.</li>
+                        <li><strong>LockBit:</strong> El ransomware como servicio (RaaS) más prolífico en 2023, generando cientos de millones en rescates.</li>
+                    </ul>
+
+                    <h3>3. El Ciclo de Vida del Desarrollo Seguro (SDLC)</h3>
+                    <p>Como ingenieros de sistemas, debemos integrar la seguridad en cada fase del desarrollo:</p>
+                    
+                    <ol>
+                        <li><strong>Requisitos de Seguridad:</strong> Definir qué datos deben protegerse desde el inicio.</li>
+                        <li><strong>Diseño:</strong> Aplicar principios como defensa en profundidad, mínimo privilegio, y separación de deberes.</li>
+                        <li><strong>Codificación:</strong> Following secure coding guidelines (OWASP, CERT).</li>
+                        <li><strong>Pruebas:</strong> Análisis estático (SAST), análisis dinámico (DAST), y pruebas de penetración.</li>
+                        <li><strong>Despliegue:</strong> Configuración segura de servidores, uso de HTTPS, headers de seguridad.</li>
+                        <li><strong>Mantenimiento:</strong> Monitoreo continuo, gestión de vulnerabilidades, parches.</li>
+                    </ol>
+
+                    <h3>4. Herramientas que Todo Ingeniero debe Conocer</h3>
+                    
+                    <h4>Frameworks y Estándares:</h4>
+                    <ul>
+                        <li><strong>OWASP Top 10:</strong> Las 10 vulnerabilidades más críticas en aplicaciones web.</li>
+                        <li><strong>NIST Cybersecurity Framework:</strong> Estándar federal de EE.UU. para gestión de riesgos.</li>
+                        <li><strong>ISO 27001:</strong> Certificación internacional para sistemas de gestión de seguridad de la información (ISMS).</li>
+                        <li><strong>CIS Controls:</strong> 18 controles críticos de seguridad.</li>
+                    </ul>
+
+                    <h4>Herramientas de Ethical Hacking:</h4>
+                    <ul>
+                        <li><strong>Burp Suite:</strong> Para testing de aplicaciones web.</li>
+                        <li><strong>Metasploit:</strong> Framework de explotación.</li>
+                        <li><strong>Wireshark:</strong> Análisis de tráfico de red.</li>
+                        <li><strong>Nmap:</strong> Escaneo de puertos y servicios.</li>
+                    </ul>
+
+                    <div class="alert alert-info">
+                        <strong>Para los estudiantes:</strong> Les recomiendo fortemente practicar en laboratorios como Hack The Box, TryHackMe, o PortSwigger Web Security Academy. Son plataformas legales para desarrollar habilidades de penetration testing.
+                    </div>
+
+                    <h3>5. El Rol del Ingeniero de Sistemas en Ciberseguridad</h3>
+                    <p>No necesitas ser un "hacker ético" dedicándote exclusivamente a la seguridad para contribuir a la ciberseguridad. Tu rol como ingeniero de sistemas es crucial:</p>
+                    
+                    <ul>
+                        <li><strong>Arquitecto de Software Seguro:</strong> Diseñar sistemas que sean resilientes por defecto.</li>
+                        <li><strong>DevSecOps:</strong> Integrar seguridad en pipelines de CI/CD.</li>
+                        <li><strong>Cloud Security:</strong> Configurar correctamente AWS, Azure o GCP (el 95% de los breaches en cloud son por configuración incorrecta, no por fallos del proveedor).</li>
+                        <li><strong>Analista SOC:</strong> Monitorear y responder a incidentes.</li>
+                        <li><strong>Incident Responder:</strong> Investigar y contener brechas de seguridad.</li>
+                    </ul>
+
+                    <h3>6. Certificaciones Recomendadas</h3>
+                    <p>Para profundizar en tu carrera hacia la ciberseguridad:</p>
+                    <ul>
+                        <li><strong>CompTIA Security+:</strong> Fundamentos de seguridad (ideal para iniciar).</li>
+                        <li><strong>CEH (Certified Ethical Hacker):</strong> Hacking ético certificado por EC-Council.</li>
+                        <li><strong>OSCP (Offensive Security):</strong> La certificación más respetada para penetration testing.</li>
+                        <li><strong>CISSP:</strong> Para roles de gestión de seguridad de la información.</li>
+                        <li><strong>AWS/Azure/GCP Security Certifications:</strong> Seguridad en la nube.</li>
+                    </ul>
+                </div>
+            </article>
+            <!-- ARTÍCULO 2: INGENIERÍA EN SISTEMAS -->
+            <article class="post">
+
+
+
+            </article>
+<p>#ningun sistema es seguro #el libro El Arte de la Intrusión de kevin mitnick es el mejor para leer casos de la vida real y sus explicaciones, El libro hasta se puede pedir en prestamo fisicamente en el CRAI xdddd<p/>
+            <article class="post">
